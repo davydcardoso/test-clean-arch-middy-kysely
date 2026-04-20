@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Root SAM template for the modular serverless backend.
+
+Parameters:
+  StageName:
+    Type: String
+    Default: dev
+  DbHost:
+    Type: String
+  DbPort:
+    Type: Number
+    Default: 5432
+  DbName:
+    Type: String
+  DbUser:
+    Type: String
+  DbPassword:
+    Type: String
+  DbSsl:
+    Type: String
+    Default: 'false'
+
+Resources:
+  UsersModule:
+    Type: AWS::Serverless::Application
+    Properties:
+      Location: modules/users.yaml
+      Parameters:
+        StageName: !Ref StageName
+        DbHost: !Ref DbHost
+        DbPort: !Ref DbPort
+        DbName: !Ref DbName
+        DbUser: !Ref DbUser
+        DbPassword: !Ref DbPassword
+        DbSsl: !Ref DbSsl
+
+  FinanceModule:
+    Type: AWS::Serverless::Application
+    Properties:
+      Location: modules/finance.yaml
+      Parameters:
+        StageName: !Ref StageName
+        DbHost: !Ref DbHost
+        DbPort: !Ref DbPort
+        DbName: !Ref DbName
+        DbUser: !Ref DbUser
+        DbPassword: !Ref DbPassword
+        DbSsl: !Ref DbSsl

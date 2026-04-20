@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-tests
+.aws-sam
+.env
+coverage
+*.log
+.npm-cache

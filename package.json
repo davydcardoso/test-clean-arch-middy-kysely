@@ -1,0 +1,46 @@
+{
+  "name": "test-clean-arch-middy-kysely",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Serverless backend base with Node.js, TypeScript, AWS Lambda, API Gateway HTTP API, Middy, Postgres and Kysely.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "clean": "rimraf dist",
+    "clean:test": "rimraf dist-tests",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run clean:test && tsc -p tsconfig.tests.json && node dist-tests/tests/run-tests.js",
+    "test:unit": "npm run clean:test && tsc -p tsconfig.tests.json && node dist-tests/tests/run-tests.js unit",
+    "test:integration": "npm run clean:test && tsc -p tsconfig.tests.json && node dist-tests/tests/run-tests.js integration",
+    "test:http": "npm run clean:test && tsc -p tsconfig.tests.json && node dist-tests/tests/run-tests.js http",
+    "migrate:up": "tsx scripts/migrate.ts up",
+    "migrate:down": "tsx scripts/migrate.ts down",
+    "dev:api": "sam local start-api --template infra/sam/template.yaml",
+    "dev:users": "sam local start-api --template infra/sam/modules/users.yaml",
+    "dev:finance": "sam local start-api --template infra/sam/modules/finance.yaml",
+    "sam:build": "sam build --template-file infra/sam/template.yaml",
+    "sam:build:users": "sam build --template-file infra/sam/modules/users.yaml",
+    "sam:build:finance": "sam build --template-file infra/sam/modules/finance.yaml",
+    "deploy": "sam deploy --template-file infra/sam/template.yaml --guided",
+    "deploy:users": "sam deploy --template-file infra/sam/modules/users.yaml --guided",
+    "deploy:finance": "sam deploy --template-file infra/sam/modules/finance.yaml --guided"
+  },
+  "dependencies": {
+    "@middy/core": "^4.7.0",
+    "dotenv": "^16.4.5",
+    "kysely": "^0.27.4",
+    "pg": "^8.11.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "@types/node": "^22.10.1",
+    "@types/pg": "^8.11.10",
+    "pg-mem": "^3.0.5",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
